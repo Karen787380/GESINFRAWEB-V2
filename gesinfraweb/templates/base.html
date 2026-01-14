@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}GESINFRA-WEB{% endblock %}</title>
+    <style>
+        .navbar-blue {
+            background-color: #0066ff; /* El azul de tu imagen */
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background-color: #f4f7f6; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <nav class="navbar-blue">
+        <div class="brand">GESINFRA-WEB</div>
+        <div class="nav-links">
+            <a href="#">Estudiantes</a>
+            <a href="{% url 'inventario_equipos:lista_equipos' %}">Equipos</a>
+            <a href="#">Accesibilidad</a>
+            <a href="#">Admin</a>
+            <a href="#">Cerrar Sesión</a>
+        </div>
+    </nav>
+
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+</html>

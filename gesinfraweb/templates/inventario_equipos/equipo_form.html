@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ titulo }}</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background-color: #f4f7f6; 
+            display: flex; 
+            justify-content: center; 
+            padding-top: 50px; 
+        }
+
+        .form-container { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+            width: 80%; /* Aumentamos el ancho total */
+            max-width: 900px; 
+        }
+
+        h1 { 
+            color: #2c3e50; 
+            margin-bottom: 25px; 
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        /* MAGIA AQUÍ: Crea la cuadrícula de 2 columnas */
+        form div.grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Dos columnas iguales */
+            gap: 20px; /* Espacio entre campos */
+        }
+
+        /* Estilo para cada grupo de etiqueta y campo */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #34495e;
+        }
+
+        input, select, textarea {
+            padding: 10px;
+            border: 1px solid #dcdfe6;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        /* Hacer que campos largos (como observaciones) ocupen las 2 columnas */
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .button-group {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-save { background-color: #3498db; color: white; }
+        .btn-cancel { background-color: #95a5a6; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h1>{{ titulo }}</h1>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="grid-layout">
+                {% for field in form %}
+                    <div class="form-group {% if field.name == 'observaciones' %}full-width{% endif %}">
+                        <label>{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <small style="color: #7f8c8d;">{{ field.help_text }}</small>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn btn-save">Guardar Equipo</button>
+                <a href="{% url 'inventario_equipos:lista_equipos' %}" class="btn btn-cancel">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
